@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Urd is going</title>
+<meta name="description" content="What works in Urd today, what comes next, and why. Urd is version control for projects where many AI agents and people work at the same time.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f59ac0' d='M0 0h32v32H0z'/%3E%3Cpath fill='%238440bd' d='M7 17h18v10H7z'/%3E%3Cpath d='M6 4v18l4 4h12l4-4V4' fill='none' stroke='%232c1033' stroke-width='5'/%3E%3Cpath fill='%238440bd' d='M16 4l5 5-5 5-5-5z'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: "Archivo"; font-weight: 400 700; font-display: swap; src: url(data:font/woff2;base64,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) format("woff2"); }
+@font-face { font-family: "Urd Walls Cut"; font-weight: 700; font-display: swap; src: url(data:font/woff2;base64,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) format("woff2"); }
+:root {
+  --main: #f59ac0; --grape: #8440bd; --plum: #2c1033; --paper: #fdf3ea; --clash: #ffd83a; --fail: #d3260f;
+  --ink: var(--plum); --agent: var(--grape); --person: var(--plum); --done: var(--grape);
+  --page: #fff; --text: var(--plum); --soft: #644e6a; --edge: var(--plum); --tint: var(--paper); --work: var(--grape);
+  --road: 12px; --b: 2px; --cut: 0px; --quick: .14s; --slow: .32s;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root { --page: #1f0b25; --text: #fdf3ea; --soft: #c5b3ca; --edge: #a48dab; --tint: #30173a; --work: #9552d0; color-scheme: dark; } }
+*, ::before, ::after { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 400 1.0625rem/1.55 "Archivo", system-ui, sans-serif; }
+h1, h2 { font-family: "Urd Walls Cut", "Archivo", sans-serif; font-weight: 700; line-height: 1.1; margin: 0; text-wrap: balance; }
+h1 { font-size: 2.6rem; } h2 { font-size: 1.9rem; } p { margin: 0; }
+:focus-visible { outline: 3px solid var(--work); outline-offset: 3px; }
+/* The button of the kit, with the two-layer shape that fields, menus and dialogs share. kit.css brings it in.
+   It needs --text --page --edge --tint --soft --work --cut --b --quick --slow and the brand's colours. */
+@property --c { syntax: "<length>"; inherits: false; initial-value: 0px; }    /* how much of each corner is cut */
+@property --up { syntax: "<percentage>"; inherits: false; initial-value: 0%; } /* how full it is */
+
+/* A shape in two layers: the wall, and what is inside. --c cuts the corners of both. */
+.btn, .shape, .field, .tab, .chip { position: relative; isolation: isolate; border: 0; background: none; }
+.btn::before, .btn::after, .shape::before, .shape::after, .field::before, .field::after, .tab::before, .tab::after, .chip::before, .chip::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; --k: var(--c);
+  clip-path: polygon(var(--k) 0, calc(100% - var(--k)) 0, 100% var(--k), 100% calc(100% - var(--k)), calc(100% - var(--k)) 100%, var(--k) 100%, 0 calc(100% - var(--k)), 0 var(--k));
+}
+.btn::before, .shape::before, .field::before, .tab::before, .chip::before { background: var(--wall); }
+.btn::after, .shape::after, .field::after, .tab::after, .chip::after { inset: var(--b); --k: max(0px, var(--c) - var(--b) * .59); background: linear-gradient(to top, var(--fill2, var(--grape)) var(--up), var(--fill) 0); }
+.btn::before, .btn::after, .field::before, .field::after, .chip::before, .chip::after { --c: inherit; --up: inherit; }
+.shape::before, .shape::after, .tab::before, .tab::after { --c: inherit; --up: inherit; }
+
+/* A button in use shows three walls and is open at the top; pressed, it fills up. Its corners are never cut,
+   except on page numbers. */
+@property --t { syntax: "<length>"; inherits: false; initial-value: 2px; }     /* the wall at the top: none when open */
+.btn::before, .btn::after { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--k)), calc(100% - var(--k)) 100%, var(--k) 100%, 0 calc(100% - var(--k))); }
+.btn::after { --t: inherit; top: min(var(--t), var(--t) * 9 - .6px); }   /* a hair above the edge when open, so that no line stays there */
+
+/* An outlined button has a wall at the top already: it slides open to the right, like a door. */
+@property --door { syntax: "<percentage>"; inherits: false; initial-value: 0%; }   /* how far the door is open */
+.btn.line::after { --door: inherit; --w: 2.6px; top: -.6px;
+  clip-path: polygon(0 0, var(--door) 0, var(--door) var(--w), 100% var(--w), 100% calc(100% - var(--k)), calc(100% - var(--k)) 100%, var(--k) 100%, 0 calc(100% - var(--k))); }
+
+/* Buttons */
+.btn { --b: 2px; --t: var(--b); --thick: 4px; --cut: 0px; --wall: var(--text); --fill: var(--text); display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 2.75rem; padding: .5rem 1.15rem; font-weight: 600; color: var(--page); text-decoration: none; cursor: pointer; white-space: nowrap; user-select: none;
+  transition: --c var(--quick) ease-out, --t var(--quick) ease-out, --up var(--slow) ease-out, color var(--quick), --door .24s cubic-bezier(.3, 0, .2, 1); }
+.btn.line { --wall: var(--edge); --fill: var(--page); color: var(--text); }
+.btn.quiet { --wall: transparent; --fill: transparent; color: var(--text); }
+.btn.main { --wall: var(--main); --fill: var(--main); color: var(--plum); }
+.btn.fix { --wall: var(--clash); --fill: var(--clash); color: var(--plum); }
+.btn.stop { --wall: var(--fail); --fill: var(--fail); --fill2: #8c1405; color: #fff; }
+.btn.sm { min-height: 2rem; padding: .2rem .75rem; font-size: .92rem; --thick: 3px; } .btn.lg { min-height: 3.5rem; padding: .7rem 1.6rem; font-size: 1.15rem; --thick: 5px; }
+.btn.icon { padding: 0; width: 2.75rem; } .btn.icon.sm { width: 2rem; }
+.btn svg { width: 1.15em; height: 1.15em; flex: none; }
+.btn:hover, .btn.is-hover, .btn[aria-expanded=true], .btn[aria-busy=true] { --c: var(--cut); --t: 0px; --door: 100%; --b: var(--thick); --wall: var(--edge); --fill: var(--tint); color: var(--text); background: none; }
+/* Around a colour the walls are always dark, at night too. */
+.btn:is(.main, .fix, .stop):is(:hover, .is-hover):not(:disabled, [aria-disabled=true]) { --wall: var(--plum); color: var(--plum); } .btn.main:is(:hover, .is-hover):not(:disabled) { --fill: var(--main); } .btn.fix:is(:hover, .is-hover):not(:disabled) { --fill: var(--clash); } .btn.stop:is(:hover, .is-hover):not(:disabled) { --fill: var(--fail); color: #fff; }
+/* What a button opened keeps it full until it is closed. */
+.btn:active, .btn.is-down, .btn[aria-pressed=true], .btn[aria-expanded=true], .btn.landed { --c: var(--cut); --t: 0px; --door: 100%; --b: var(--thick); --up: 100%; --wall: var(--plum); color: #fff !important; }
+.btn:active { transition-duration: var(--quick), var(--quick), .1s, 0s, .24s; }
+/* At night plum would vanish into the page, so the walls are a darker shade of the button's own colour. */
+.dark .btn { --own: var(--grape); } .dark .btn.stop { --fill2: #a81c0a; }
+.dark .btn.main:is(:hover, .is-hover):not(:active, .landed, [aria-expanded=true], [aria-pressed=true]) { --own: var(--main); } .dark .btn.fix:is(:hover, .is-hover):not(:active, .landed, [aria-expanded=true], [aria-pressed=true]) { --own: var(--clash); } .dark .btn.stop { --own: var(--fail); }
+.dark .btn:is(.main, .fix, .stop):is(:hover, .is-hover):not(:disabled, [aria-disabled=true]), .dark .btn:is(:active, .is-down, [aria-pressed=true], [aria-expanded=true], .landed):not(:disabled) { --wall: color-mix(in srgb, var(--own) 55%, var(--plum)); }
+.btn.is-focus { outline: 3px solid var(--work); outline-offset: 3px; }
+.btn:disabled, .btn[aria-disabled=true] { --c: 0px; --t: 0px; --door: 0%; --up: 0%; --wall: transparent; --fill: transparent; color: var(--soft) !important; cursor: not-allowed; outline: var(--b) dashed var(--edge); outline-offset: calc(var(--b) * -1); }
+.btn[aria-busy=true] { cursor: progress; } .btn[aria-busy=true] .turn { color: var(--work); }
+.pages .btn { --cut: 10px; }
+.joined { display: inline-flex; gap: var(--b); }
+
+/* The agent at work: also the sign for waiting. */
+.turn { display: inline-block; width: .72em; height: .72em; background: currentColor; transform: rotate(45deg); animation: turn 1.1s cubic-bezier(.6, 0, .4, 1) infinite; flex: none; }
+@keyframes turn { to { transform: rotate(225deg); } }
+
+
+.bar { display: flex; align-items: center; justify-content: space-between; padding: 1rem var(--side); }
+.map, .bar { --side: max(1.25rem, 50vw - 40rem); }
+.name { width: 5.6rem; padding-top: .3rem; --ink: var(--text); }
+@media (prefers-color-scheme: dark) { .name { --done: var(--work); --agent: var(--work); } }
+
+.town { background: var(--main); color: var(--plum); position: relative; overflow: hidden; height: 320px; }
+.town > svg { position: absolute; left: 0; top: 0; max-width: none; }
+.town > div { position: absolute; left: 80px; top: 60px; width: 560px; height: 200px; padding: 0 2.4rem; display: grid; align-content: center; gap: .7rem; }
+.town p { font-size: 1.2rem; line-height: 1.4; max-width: 29rem; }
+
+
+/* The plan stays beside the text. What is between its rooms is main. */
+.map { display: grid; grid-template-columns: minmax(0, 30rem) minmax(0, 1fr); gap: 4.5rem; padding: 4rem var(--side); align-items: start; }
+.plan { position: sticky; top: 1.5rem; margin: 0; background: var(--main); }
+.plan svg { display: block; width: 100%; max-height: calc(100vh - 3rem); }
+.plan a { cursor: pointer; } .plan text { font: 700 25px "Urd Walls Cut", "Archivo", sans-serif; fill: var(--plum); } .plan .hall { font-size: 22px; }
+.plan .inside { fill: var(--paper); } .plan .planned .inside { fill: var(--main); } .plan .wall { fill: none; stroke: var(--plum); stroke-width: 9; } .plan .gap { stroke: var(--main); stroke-width: 12; }
+.plan a:hover .inside { fill: #fff; } .plan a.planned:hover .inside { fill: var(--paper); }
+.plan a:focus-visible { outline: none; } .plan a:focus-visible .wall { stroke-width: 14; }
+.plan .agent { fill: var(--grape); } .plan .you circle { fill: var(--paper); stroke: var(--plum); stroke-width: 5; }
+/* Once, when the plan comes into view: agents bring their work to main, and their room fills up. */
+.full { --from: inset(0 100% 0 0); animation: fill 1.3s 1.5s cubic-bezier(.5, 0, .2, 1) both; } .right .full { --from: inset(0 0 0 100%); } .full rect { fill: var(--grape); } .plan .full text { fill: #fff; }
+@keyframes fill { from { clip-path: var(--from); } to { clip-path: inset(0); } }
+.walker { offset-rotate: 0deg; offset-distance: 100%; opacity: 0; animation: walk 2.2s var(--wait) cubic-bezier(.5, 0, .3, 1) both; }
+@keyframes walk { from { offset-distance: 0; opacity: 1; } 85% { opacity: 1; } }
+.turning { transform-box: fill-box; transform-origin: center; animation: turn 2.6s cubic-bezier(.6, 0, .4, 1) infinite; } .turning.second { animation-delay: -1.1s; }
+@keyframes turn { 50%, to { transform: rotate(180deg); } }
+.plan:not(.seen) :is(.full, .walker, .turning) { animation-play-state: paused; }
+
+.group + .group, .not { margin-top: 3.6rem; } .group > h2 { display: flex; align-items: center; gap: .8rem; } .group > h2 svg { width: 2.6rem; height: 2.6rem; flex: none; }
+h3 { font: 700 1.4rem/1.15 "Urd Walls Cut", "Archivo", sans-serif; margin: 0; text-wrap: balance; }
+.stage { margin-top: 1.8rem; scroll-margin-top: 5rem; } .stage p { margin-top: .7rem; } .intro p + p, .not p { margin-top: 1rem; } .intro { margin-bottom: 3.6rem; } .texts p { max-width: 38rem; }
+
+@media (max-width: 52rem) {
+  .map { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; padding-block: 0 3rem; } .plan { position: static; margin: 0 calc(var(--side) * -1); } .plan svg { max-height: none; max-width: 34rem; margin: auto; }
+  h1 { font-size: 2.1rem; } h2 { font-size: 1.6rem; }
+   .town > div { left: 0; top: 60px; width: calc(100vw - 20px); padding: 0 1.3rem; } .town p { font-size: 1.05rem; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar"><div class="name" id="name"></div><a class="btn line" href="https://github.com/urd-scm/urd">Source on GitHub</a></div>
+  <div class="town" id="town"><div><h1>Where Urd is going</h1><p>Urd is version control for projects where many AI agents and people work at the same time.</p></div></div>
+</header>
+<main class="map">
+<nav class="plan" id="plan" aria-label="The roadmap as a plan. Each room leads to its text."></nav>
+<div class="texts">
+  <div class="intro">
+    <p>In Urd, everyone works in a workspace of their own, then brings the finished work to one shared place, <em>main</em>. The roadmap is drawn the same way: each part of Urd is a room, and they all open onto main.</p>
+    <p>A full room is built. A room with agents in it is being built. A room with gaps in its walls has not been started. The ring is you: it goes where you read.</p>
+    <p>There are no dates. A part is finished when its proof holds, and the order can still change.</p>
+  </div>
+<section class="group">
+        <h2><span data-sign="landed"></span>Built</h2>
+        <article class="stage" id="history">
+          <h3>Keep your history, and your way out</h3>
+          <p>Import a git repository, work in Urd, and export it back to git with every commit unchanged. Trying Urd doesn't lock you in.</p>
+          <p class="proof"><strong>The proof:</strong> the whole history of git itself went in and came back out, and every commit kept its id.</p>
+        </article>
+        <article class="stage" id="workspaces">
+          <h3>A workspace in an instant</h3>
+          <p>Files arrive when something opens them, so a new workspace doesn't copy the project. The work itself lives on the server, where another machine or another agent can pick it up. Linux has this today; macOS and Windows use ordinary copies for now.</p>
+          <p class="proof"><strong>The proof:</strong> on a machine already running Urd, a new workspace of 80,000 files is ready in about a quarter of a second.</p>
+        </article>
+      </section>
+
+      <section class="group">
+        <h2><span data-sign="working"></span>Being built</h2>
+        <article class="stage" id="together">
+          <h3>Many agents, one main</h3>
+          <p>Agents finish at the same time, and all of them want to merge. The server combines their work, settles the simple conflicts by itself, and hands back only the real disagreements.</p>
+          <p class="proof"><strong>Finished when:</strong> a thousand simulated agents merge at once and no change is lost.</p>
+        </article>
+      </section>
+
+      <section class="group">
+        <h2><span data-sign="planned"></span>Next</h2>
+        <article class="stage" id="trust">
+          <h3>Trust what was merged</h3>
+          <p>See which agent made a change, who asked for it, what the plan was, and who or what checked it. A project sets its own rules, such as “the tests must pass” or “a person must approve”, and the server holds everyone to them.</p>
+          <p class="proof"><strong>Finished when:</strong> a change that breaks the rules can't be merged, whichever tool tries.</p>
+        </article>
+        <article class="stage" id="review">
+          <h3>Review made for agents</h3>
+          <p>A web interface to read changes, comment on them and approve them. Later, you'll be able to send a comment to your own agent and get back a new version of the change.</p>
+          <p class="proof"><strong>Finished when:</strong> Urd itself is developed on Urd, reviews included.</p>
+        </article>
+      </section>
+
+      <section class="group">
+        <h2><span data-sign="planned"></span>Later</h2>
+        <article class="stage" id="grow">
+          <h3>Grow without changing tools</h3>
+          <p>Start with one small server, then add more, so that the project keeps working when one of them fails. Questions about history stay fast, however long it gets.</p>
+          <p class="proof"><strong>Finished when:</strong> machines are switched off under load and nothing is lost.</p>
+        </article>
+        <article class="stage" id="everywhere">
+          <h3>Every system, every size</h3>
+          <p>Instant workspaces on macOS and Windows, very large files such as models and media, and a direct way for AI agents to use Urd as a tool.</p>
+          <p class="proof"><strong>Finished when:</strong> the same project opens as quickly on all three systems, large files included.</p>
+        </article>
+      </section>
+
+      <section class="not"><h2>What we won't build</h2>
+        <p>Urd won't work inside an existing git repository: history comes in through an import and leaves through an export.</p>
+        <p>It also won't keep a full offline copy of a server's repository on every machine. A project without a server does work entirely on your own machine.</p>
+      </section>
+</div>
+</main>
+<script>
+// The one rule: a room has three walls and one open side, which faces main.
+// Everything on the page is drawn by these functions; the same name gives the same picture.
+const C = { main: 'var(--main)', wall: 'var(--ink)', paper: 'var(--paper)', agent: 'var(--agent)', person: 'var(--person)', clash: 'var(--clash)', done: 'var(--done)', fail: 'var(--fail)' };
+
+function random(seed) {
+  let h = 2166136261;
+  for (const c of String(seed)) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return () => {
+    h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  };
+}
+
+// An agent: a square standing on its corner.
+const diamond = (x, y, r) => `<path d="M${x} ${y - r}l${r} ${r}l${-r} ${r}l${-r} ${-r}z" fill="${C.agent}"/>`;
+
+// A planned wall: squares, evenly spaced, with one on every corner.
+function squares(points, t) {
+  const seen = new Map();
+  for (let k = 1; k < points.length; k++) {
+    const [x0, y0] = points[k - 1], [x1, y1] = points[k];
+    const n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / (t * 1.8)));
+    for (let i = 0; i <= n; i++) {
+      const x = +(x0 + (x1 - x0) * i / n).toFixed(2), y = +(y0 + (y1 - y0) * i / n).toFixed(2);
+      seen.set(x + ' ' + y, `M${x - t / 2} ${y - t / 2}h${t}v${t}h${-t}z`);
+    }
+  }
+  return `<path d="${[...seen.values()].join('')}" fill="${C.wall}"/>`;
+}
+
+// How much of a corner between two walls is cut, in cells. The cut has the slope of an agent.
+// SCENE: rooms as scenery and large panels. SIGN: one room that tells a state, icons, the name.
+const SCENE = .5, SIGN = .3;
+function cut(points, c, closed = false) {
+  const n = points.length, out = [], len = (p, q) => Math.hypot(q[0] - p[0], q[1] - p[1]);
+  points.forEach((p, i) => {
+    if (!c || p[2] || !closed && (i === 0 || i === n - 1)) return out.push(p);
+    const a = points[(i + n - 1) % n], b = points[(i + 1) % n], d = Math.min(c, len(a, p) * .36, len(p, b) * .36);
+    for (const q of [a, b]) out.push([p[0] + (q[0] - p[0]) * d / len(p, q), p[1] + (q[1] - p[1]) * d / len(p, q)]);
+  });
+  return out;
+}
+const trace = (points, closed) => 'M' + points.map(p => Math.round(p[0] * 100) / 100 + ' ' + Math.round(p[1] * 100) / 100).join('L') + (closed ? 'Z' : '');
+const wall = (points, t, closed) => `<path d="${trace(points, closed)}" fill="none" stroke="${C.wall}" stroke-width="${t}"/>`;
+// Planned walls stop where the walls of the other rooms stop.
+const shorten = (p, t) => p.map((q, i) => i && i < p.length - 1 ? q : [q[0], q[1] + Math.sign((i ? p[i - 1] : p[1])[1] - q[1]) * t / 2]);
+let clips = 0;
+
+// A planned room. gaps: its walls stand, with small gaps still to close. hollow: walls not filled in yet.
+// thin: a line on the floor. squares: the first idea.
+let PLAN = 'gaps';
+function planned(line, t, u) {
+  if (PLAN === 'squares') return squares(shorten(line, t), t);
+  if (PLAN === 'thin') return wall(line, t * .36);
+  if (PLAN === 'hollow') return wall(line, t) + `<path d="${trace(line)}" fill="none" stroke="${C.main}" stroke-width="${t * .44}"/>`;
+  const parts = [[line[0]]];
+  for (let i = 1; i < line.length; i++) {
+    const p = line[i - 1], q = line[i], len = Math.hypot(q[0] - p[0], q[1] - p[1]), at = d => [p[0] + (q[0] - p[0]) * d / len, p[1] + (q[1] - p[1]) * d / len];
+    const slant = Math.abs(q[0] - p[0]) > .01 && Math.abs(q[1] - p[1]) > .01;
+    if (!slant && len > t * 1.2) {
+      const n = Math.max(1, Math.round(len / (u * .95))), hole = Math.min(t * .75, len * .3), piece = (len - n * hole) / (n + 1);
+      for (let k = 1; k <= n; k++) { parts[parts.length - 1].push(at(k * piece + (k - 1) * hole)); parts.push([at(k * (piece + hole))]); }
+    }
+    parts[parts.length - 1].push(q);
+  }
+  return `<path d="${parts.map(p => trace(p)).join('')}" fill="none" stroke="${C.wall}" stroke-width="${t}"/>`;
+}
+
+// One room, in pixels. open: up, down or none. state: working, landed, planned, clash.
+// A landed room keeps its walls and is full. Someone is an agent, a person, or failed.
+function room({ x, y, w, h, u = 48, open = 'down', state = 'working', done = 0, dots = [], sign = 1 }) {
+  const t = u * .2, i = t / 2, l = x + i, r = x + w - i, a = y + i, b = y + h - i, closed = open === 'none';
+  const line = cut({
+    down: [[l, y + h], [l, a], [r, a], [r, y + h]], up: [[l, y], [l, b], [r, b], [r, y]], none: [[l, a], [r, a], [r, b], [l, b]],
+  }[open], u * SIGN, closed);
+  const fill = { working: C.paper, clash: C.clash, landed: C.done }[state] || C.main, id = 'r' + clips++;
+  const v = u * sign;   // small rooms carry larger signs
+  const at = dots.map(([dx, dy, who]) =>
+    who === 'failed'
+      ? `<path d="M${x + dx * w - v * .14} ${y + dy * h - v * .14}l${v * .28} ${v * .28}m0 ${-v * .28}l${-v * .28} ${v * .28}" fill="none" stroke="${C.fail}" stroke-width="${v * .1}"/>`
+      : who === 'person'
+      ? `<circle cx="${x + dx * w}" cy="${y + dy * h}" r="${v * .125}" fill="none" stroke="${C.person}" stroke-width="${v * .09}"/>`
+      : diamond(x + dx * w, y + dy * h, v * .21)).join('');
+  const part = done ? `<clipPath id="${id}"><path d="${trace(line, true)}"/></clipPath><rect clip-path="url(#${id})" x="${x}" y="${open === 'up' ? y + h * (1 - done) : y}" width="${w}" height="${h * done}" fill="${C.done}"/>` : '';
+  return `<g class="room ${state}"><path d="${trace(line, true)}" fill="${fill}"/>${part}${state === 'planned' ? planned(line, t, u) : wall(line, t, closed)}${at}</g>`;
+}
+
+function svg(w, h, body, label = '') {
+  return `<svg viewBox="0 0 ${w} ${h}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><rect width="${w}" height="${h}" fill="${C.main}"/>${body}</svg>`;
+}
+
+// One building instead of loose tiles: rooms share their walls, and may have a corner.
+// A room fills from its back wall as the work advances, and is full when it lands.
+// card: a large room that holds text, open to the right onto main.
+// bands: where the rows of rooms are, [top, depth, from, to, open]; with open, every room of the row opens that way.
+function plan({ seed, cols, rows, first = -1, card = null, bands = null }) {
+  const rnd = random(seed), pick = a => a[Math.floor(rnd() * a.length)];
+  const grid = new Map(), rooms = [], key = (x, y) => x + ',' + y;
+  const put = (x, y, w, h, open, into) => {
+    const cells = [];
+    for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) cells.push([i, j]);
+    let room = into;
+    if (!room) { room = { open, cells: [], state: 'working' }; rooms.push(room); }
+    for (const c of cells) { room.cells.push(c); grid.set(key(...c), room); }
+    return room;
+  };
+  if (card) put(card.x, card.y, card.w, card.h, 'right').state = 'card';
+  const row = (y, depth, start, end, open) => {
+    let up = null, down = null;
+    for (let x = start; x < end;) {
+      const w = Math.min(pick([1, 2, 2, 3]), end - x);
+      if (open) { put(x, y, w, depth, open); x += w; continue; }
+      if (rnd() < .07) { x += 1; up = down = null; continue; }
+      const join = r => r && r.cells.length < 6 && rnd() < .38 ? r : null;
+      if (depth === 4 || rnd() < .62) {
+        const cut = 1 + Math.floor(rnd() * (depth - 1));
+        up = put(x, y, w, cut, 'up', join(up)); down = put(x, y + cut, w, depth - cut, 'down', join(down));
+      } else if (rnd() < .5) { up = put(x, y, w, depth, 'up', join(up)); down = null; }
+      else { down = put(x, y, w, depth, 'down', join(down)); up = null; }
+      x += w;
+    }
+  };
+  if (bands) {
+    for (const b of bands) row(...b);
+  } else for (let y = first; y < rows;) {
+    const depth = pick([2, 3, 3, 4]);
+    row(y, depth, -Math.floor(rnd() * 2), cols + 3);
+    y += depth + 1;
+  }
+  for (const r of rooms) {
+    const n = rnd(), given = r.state === 'card';
+    r.state = given ? 'card' : n < .56 ? 'working' : n < .8 ? 'landed' : n < .93 ? 'planned' : 'private';
+    if (r.state === 'private' && r.cells.length === 1) r.state = 'landed';   // too small to close with someone inside
+    const ys = r.cells.map(c => c[1]); y0 = Math.min(...ys); y1 = Math.max(...ys) + 1;
+    const deep = y1 - y0;
+    r.done = r.state === 'landed' ? 1 : r.state === 'working' ? pick(deep === 1 ? [0] : [0, .25, .38, .5, .62]) : 0;
+    r.who = [];
+    if (r.state === 'working' || r.state === 'private') {
+      const level = r.open === 'up' ? y1 - r.done * deep : y0 + r.done * deep;
+      const step = r.done ? .42 : r.state === 'private' ? deep / 2 : deep > 1 ? .85 : .66, line = r.open === 'up' ? level - step : level + step;
+      const clear = x => [-.42, .42].every(d => { const n = grid.get(key(x, Math.floor(line + d))); return n === r || !n; });
+      const xs = r.cells.filter(c => c[1] === Math.floor(line) && clear(c[0])).map(c => c[0]);
+      const many = Math.min(xs.length, 1 + Math.floor(rnd() * xs.length * .8));
+      for (let k = 0; k < many; k++) {
+        const x = xs.splice(Math.floor(rnd() * xs.length), 1)[0], at = d => grid.get(key(x + d, Math.floor(line))) === r;
+        r.who.push([x + .5 + (at(1) - at(-1)) * .12, line, rnd() < .16 ? 'person' : 'agent']);
+      }
+    }
+  }
+  return { grid, rooms, key };
+}
+
+// The outline of a room, clockwise: one entry per straight side, with whether it is a wall.
+function outline(r, grid, key) {
+  if (r.front !== undefined && !r.parts) {                             // a plain room of a town
+    const { x0, y0, x1, y1 } = r, wall = side => r.front === null || side !== r.open;
+    return [{ x0, y0, x1, y1: y0, dx: 0, dy: -1, wall: wall('up') }, { x0: x1, y0, x1, y1, dx: 1, dy: 0, wall: wall('right') }, { x0: x1, y0: y1, x1: x0, y1, dx: 0, dy: 1, wall: wall('down') }, { x0, y0: y1, x1: x0, y1: y0, dx: -1, dy: 0, wall: wall('left') }];
+  }
+  const from = new Map();
+  for (const [x, y] of r.cells)
+    for (const [x0, y0, x1, y1, dx, dy, side] of [[x, y, x + 1, y, 0, -1, 'up'], [x + 1, y, x + 1, y + 1, 1, 0, 'right'], [x + 1, y + 1, x, y + 1, 0, 1, 'down'], [x, y + 1, x, y, -1, 0, 'left']]) {
+      const next = grid.get(key(x + dx, y + dy));
+      if (next !== r) from.set(key(x0, y0), { x0, y0, x1, y1, dx, dy, wall: r.front !== undefined ? side !== r.open || (dx ? x : y) !== r.front : !!next || side !== r.open || r.state === 'private' });
+    }
+  const all = []; let e = from.values().next().value;
+  for (let k = 0; k < from.size; k++) { all.push(e); e = from.get(key(e.x1, e.y1)); }
+  const same = (p, q) => p.dx === q.dx && p.dy === q.dy && p.wall === q.wall;
+  while (same(all[0], all[all.length - 1])) all.unshift(all.pop());
+  const sides = [];
+  for (const s of all) { const p = sides[sides.length - 1]; if (p && same(p, s)) { p.x1 = s.x1; p.y1 = s.y1; } else sides.push({ ...s }); }
+  return sides;
+}
+
+// Places around a point, nearest first.
+const NEAR = [];
+for (let i = -8; i <= 8; i++) for (let j = -8; j <= 8; j++) NEAR.push([i * .04, j * .04]);
+NEAR.sort((p, q) => Math.hypot(...p) - Math.hypot(...q));
+
+const AIR = .125;   // the least space between a sign and anything else, for u = 1
+
+// Whether a sign at x, y (in cells) is clear of the walls, of the open side and of the work already done.
+function clear(x, y, kind, line, closed, level, u, across, cell = u) {
+  const n = line.length; let inside = false;
+  for (let i = 0; i < n; i++) {
+    const [ax, ay] = line[i], [bx, by] = line[(i + 1) % n], dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy || 1;
+    if (ay > y * cell !== by > y * cell && x * cell < ax + (y * cell - ay) / dy * dx) inside = !inside;
+    const k = Math.max(0, Math.min(1, ((x * cell - ax) * dx + (y * cell - ay) * dy) / l));
+    const open = !closed && i === n - 1, slant = Math.abs(dx) > .01 && Math.abs(dy) > .01;
+    const size = kind === 'person' ? .17 : slant ? .15 : .21;
+    if (Math.hypot(x * cell - ax - k * dx, y * cell - ay - k * dy) < (size + AIR + (open ? 0 : .1)) * u) return false;
+  }
+  return inside && (level === null || Math.abs((across ? x : y) - level) * cell >= ((kind === 'person' ? .17 : .21) + AIR) * u);
+}
+
+// Each room keeps walls of its own, with a little of main between two rooms.
+// The part of a shape beyond a level: what is already done in a room.
+function beyond(points, axis, level, more) {
+  const out = [], sees = p => more ? p[axis] >= level : p[axis] <= level;
+  points.forEach((p, i) => {
+    const q = points[(i + 1) % points.length];
+    if (sees(p)) out.push(p);
+    if (sees(p) !== sees(q)) { const k = (level - p[axis]) / (q[axis] - p[axis]); out.push([p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k]); }
+  });
+  return out;
+}
+
+// joined: one shape per colour for the whole picture instead of several per room, which browsers show much faster.
+function building({ u = 48, cell = u, made = null, joined = false, ...o }) {
+  const all = { paper: '', busy: '', done: '', walls: '', agents: '', people: '', rest: '' }, round = v => Math.round(v * 100) / 100;
+  const { grid, rooms, key, road } = made || plan(o), t = u * .2, edge = road ? road * u / 2 : 0, inset = (road ? edge : u / 15) + t / 2;
+  const apart = rooms.map(r => {
+    let sides = outline(r, grid, key);
+    const first = sides.findIndex(s => !s.wall), closed = first < 0;   // start after the open side
+    if (!closed) sides = [...sides.slice(first + 1), ...sides.slice(0, first + 1)];
+    const off = s => s.wall ? inset : edge, n = sides.length;
+    const corner = (p, q) => {                                         // where two sides meet, moved inwards
+      let x = q.x0 * cell, y = q.y0 * cell;
+      for (const s of [p, q]) { if (s.dx) x = q.x0 * cell - s.dx * off(s); if (s.dy) y = q.y0 * cell - s.dy * off(s); }
+      return [x, y];
+    };
+    const points = sides.map((s, i) => corner(sides[(i + n - 1) % n], s));
+    const line = cut(points, u * SCENE, closed), shape = trace(line, true);
+    const across = r.open === 'left' || r.open === 'right', cells = r.front === undefined ? r.cells : null;
+    const x0 = cells ? Math.min(...cells.map(c => c[0])) : r.x0, x1 = cells ? Math.max(...cells.map(c => c[0])) + 1 : r.x1;
+    const y0 = cells ? Math.min(...cells.map(c => c[1])) : r.y0, y1 = cells ? Math.max(...cells.map(c => c[1])) + 1 : r.y1;
+    const bright = () => ['working', 'private', 'card'].includes(r.state);
+    const reach = () => !r.done ? null : across ? (r.open === 'left' ? x1 - r.done * (x1 - x0) : x0 + r.done * (x1 - x0)) : r.open === 'up' ? y1 - r.done * (y1 - y0) : y0 + r.done * (y1 - y0);
+    let level = reach();
+    const placed = [], people = r.who.flatMap(([x, y, k]) => {         // the nearest clear place, or nobody
+      // Most of the time it is enough to step away from the straight walls and from the work already done.
+      const far = (k === 'person' ? .17 : .21) + AIR, step = side => (edge + (side === r.open && !closed ? 0 : t) + far * u) / cell;
+      let l = x0 + step('left'), m = x1 - step('right'), v = y0 + step('up'), w = y1 - step('down');
+      if (level !== null) { const e = far * u / cell; if (r.open === 'left') m = Math.min(m, level - e); else if (r.open === 'right') l = Math.max(l, level + e); else if (r.open === 'up') w = Math.min(w, level - e); else v = Math.max(v, level + e); }
+      if (l <= m && v <= w) { x = Math.max(l, Math.min(m, x)); y = Math.max(v, Math.min(w, y)); }
+      const d = NEAR.find(([i, j]) => placed.every(p => Math.hypot(x + i * u / cell - p[0], y + j * u / cell - p[1]) * cell >= (.42 + AIR) * u) && clear(x + i * u / cell, y + j * u / cell, k, line, closed, level, u, across, cell));
+      if (d) placed.push([x + d[0] * u / cell, y + d[1] * u / cell]);
+      return d ? [[...placed.at(-1), k]] : [];
+    });
+    if (r.state === 'working' && !people.length) { r.state = 'landed'; r.done = 1; level = reach(); }   // no place for anybody: the work is over
+    if (building.check) building.check(people, r, line, closed, level, u, cell);
+    const full = r.done === 1 ? shape : r.done ? trace(beyond(line, across ? 0 : 1, level * cell, r.open === 'left' || r.open === 'up'), true) : '';
+    if (joined) {
+      if (bright() && r.done !== 1) all[r.state === 'working' ? 'busy' : 'paper'] += shape;
+      all.done += full;
+      if (r.state === 'planned') all.rest += planned(line, t, u); else all.walls += trace(line, closed);
+      for (const [x, y, k] of people) {
+        const a = round(x * cell), b = round(y * cell), d = round(u * (k === 'person' ? .125 : .21));
+        if (k === 'person') all.people += `M${a - d} ${b}a${d} ${d} 0 1 0 ${2 * d} 0a${d} ${d} 0 1 0 ${-2 * d} 0z`; else all.agents += `M${a} ${round(b - d)}l${d} ${d}l${-d} ${d}l${-d} ${-d}z`;
+      }
+      return '';
+    }
+    const who = people.map(([x, y, k]) => k === 'person'
+      ? `<circle cx="${x * cell}" cy="${y * cell}" r="${u * .125}" fill="none" stroke="${C.person}" stroke-width="${u * .09}"/>` : diamond(x * cell, y * cell, u * .21)).join('');
+    const part = full && `<path d="${full}" fill="${C.done}"/>`;
+    return `<g class="room ${r.state}"><path d="${shape}" fill="${bright() ? C.paper : C.main}"/>${part}` +
+      (r.state === 'working' ? `<path class="rest" d="${shape}" fill="${C.done}" opacity="0"/>` : '') +
+      (r.state === 'planned' ? planned(line, t, u) : wall(line, t, closed)) + `<g class="who">${who}</g></g>`;
+  }).join('');
+  const fill = (d, c, more = '') => d && `<path d="${d}" fill="${c}"${more}/>`, line = (d, c, w) => d && `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+  return joined ? fill(all.paper, C.paper) + fill(all.busy, C.paper, ' class="busy"') + fill(all.done, C.done) + line(all.walls, C.wall, t) + all.rest + fill(all.agents, C.agent) + line(all.people, C.person, round(u * .09)) : apart;
+}
+// The rows of rooms around a card: close to it above and below, and a corridor in front of its open side.
+// right: the rows beyond that corridor, [top, depth].
+function around(card, cols, bottom, right) {
+  const end = card.x + card.w, half = Math.floor((card.h - 1) / 2), left = card.x - 2;
+  return [
+    [card.y - 3, 3, -1, end, 'up'], [card.y + card.h, bottom, -1, end, 'down'],
+    ...(card.x ? [[card.y, half, left, card.x, 'down'], [card.y + half + 1, card.h - half - 1, left, card.x, 'up']] : []),
+    ...right.map(([y, depth]) => [y, depth, end + 1, cols]),
+  ];
+}
+
+// A small town. Rooms fit together like stones in a wall, and the space between them is main: one road network,
+// the same width everywhere. Every room opens onto it, whichever way it likes. The same seed always gives the same town.
+// The map is one array of numbers: 0 nothing (a square), n the room n - 1.
+const WAYS = { up: [0, -1], right: [1, 0], down: [0, 1], left: [-1, 0] };
+const ROAD = .3;   // width of the roads, for u = 1
+
+// tries: how many walls of stones are laid before the best one is kept. Only that one gets its doors and people.
+function town({ seed = Math.random(), cols, rows, card = null, tries = 6 }) {
+  let best = null;
+  for (let i = 0; i < tries; i++) { const t = lay(random(seed + '/' + i), cols, rows, card); if (!best || t.score < best.score) best = t; }
+  return settle(best, cols, rows);
+}
+
+function lay(rnd, cols, rows, card) {
+  const M = 4, W = cols + 2 * M, H = rows + 2 * M, map = new Int16Array(W * H), rooms = [];
+  const int = (a, b) => a + (rnd() * (b - a + 1) | 0);
+  const put = r => {
+    rooms.push(r); const n = rooms.length, x0 = Math.max(0, r.x0 + M), x1 = Math.min(W, r.x1 + M), y1 = Math.min(H, r.y1 + M);
+    for (let y = Math.max(0, r.y0 + M); y < y1; y++) map.fill(n, y * W + x0, y * W + x1);
+  };
+  if (card) put({ state: 'card', open: 'right', x0: card.x, x1: card.x + card.w, y0: card.y, y1: card.y + card.h });
+
+  // Stones are laid from one side to the other, always in the lowest place. Half of the walls are laid sideways.
+  const side = rnd() < .5, P = (side ? rows : cols) + 2 * M, Q = side ? cols : rows, top = new Int16Array(P).fill(-M), squares = [];
+  const cp = card ? (side ? card.y : card.x) + M : 0, cw = card ? (side ? card.h : card.w) : 0, cq = card ? (side ? card.x : card.y) : 0, ch = card ? (side ? card.w : card.h) : 0;
+  const near = (a, b) => a !== b && a - b < 3 && b - a < 3;
+  for (;;) {
+    for (let p = cp; p < cp + cw; p++) if (top[p] === cq) top[p] = cq + ch;
+    let q = Q, count = 0; for (let p = 0; p < P; p++) if (top[p] < q) { q = top[p]; count = 1; } else if (top[p] === q && top[p - 1] !== q) count++;
+    if (q >= Q) break;
+    let a = 0, b; for (let n = rnd() * count | 0; ; a = b) { while (top[a] !== q) a++; b = a; while (b < P && top[b] === q) b++; if (!n--) break; }
+    const R = b - a; let bad = 99, p0, p1, h;
+    for (let k = 0; k < 14 && bad; k++) {
+      const big = rnd() < .3, w = Math.min(R, rnd() < .06 ? 2 : big ? int(6, 9) : [3, 4, 4, 5, 6][rnd() * 5 | 0]), s = rnd() < .5 ? a : b - w, e = s + w;
+      const before = s ? top[s - 1] : 99, after = e < P ? top[e] : 99, level = rnd() < .5 ? (rnd() < .5 ? before : after) - q : 0;
+      let d = level > 2 && level < 9 ? level : w === 2 ? int(4, 6) : big ? int(5, 8) : [3, 4, 4, 5, 6][rnd() * 5 | 0], wrong = 0;
+      if (cw && q < cq && s < cp + cw && e > cp) { const room = cq - q; if (d > room || room - d < 3) d = room > 9 ? room >> 1 : room; }
+      if (R - w && R - w < 3) wrong += 9;
+      if (cw && q < cq + ch && (near(s, cp) || near(s, cp + cw) || near(e, cp) || near(e, cp + cw))) wrong += 9;
+      if (near(before, q + d)) wrong += 2;
+      if (near(after, q + d)) wrong += 2;
+      if (Math.max(w, d) > 3 * Math.min(w, d)) wrong += 3;
+      if (wrong < bad) { bad = wrong; p0 = s; p1 = e; h = d; }
+    }
+    top.fill(q + h, p0, p1);
+    const r = side ? { x0: q, x1: q + h, y0: p0 - M, y1: p1 - M } : { x0: p0 - M, x1: p1 - M, y0: q, y1: q + h }, w = p1 - p0;
+    // A few places stay empty: the squares of the town.
+    if (Math.min(w, h) > 2 && w * h < 26 && rnd() < .13 && squares.every(s => Math.hypot(s.x0 - r.x0, s.y0 - r.y0) > 11)) squares.push(r); else put(r);
+  }
+
+  // How natural it looks: lower is better. Long straight roads, and twins side by side, count against it.
+  let score = 0;
+  for (let y = 1; y < rows; y++) for (let x = 0, run = 0, i = (y + M) * W + M; x < cols; x++, i++) if (map[i] === map[i - W]) run = 0; else if (++run > 12) score++;
+  for (let x = 1; x < cols; x++) for (let y = 0, run = 0, i = M * W + x + M; y < rows; y++, i += W) if (map[i] === map[i - 1]) run = 0; else if (++run > 12) score++;
+  const twin = (r, x, y) => { const n = x < cols + M && y < rows + M && x >= -M && y >= -M && rooms[map[(y + M) * W + x + M] - 1]; if (n && n.x1 - n.x0 === r.x1 - r.x0 && n.y1 - n.y0 === r.y1 - r.y0) score += 3; };
+  for (const r of rooms) { twin(r, r.x1, r.y0); twin(r, r.x0, r.y1); }
+  score += Math.abs(squares.filter(s => s.x1 > 0 && s.y1 > 0 && s.x0 < cols && s.y0 < rows).length - cols * rows / 420) * 4;
+  return { score, rnd, map, rooms, W, H, M };
+}
+
+// Doors, corners and people, for the rooms that are seen.
+function settle({ score, rnd, map, rooms: all, W, H, M }, cols, rows) {
+  const pick = a => a[rnd() * a.length | 0], ways = Object.keys(WAYS), back = { up: 'down', down: 'up', left: 'right', right: 'left' };
+  const at = (x, y) => x < -M || y < -M || x >= W - M || y >= H - M ? undefined : all[map[(y + M) * W + x + M] - 1];
+  const rooms = all.filter(r => r.x1 > 0 && r.y1 > 0 && r.x0 < cols && r.y0 < rows);
+  // The rooms across the road on one side, in order.
+  const across = (r, way) => {
+    const [dx, dy] = WAYS[way], out = [];
+    for (const b of r.parts || [r]) for (let k = dx ? b.y0 : b.x0, end = dx ? b.y1 : b.x1; k < end; k++) {
+      const n = dx ? at(dx > 0 ? b.x1 : b.x0 - 1, k) : at(k, dy > 0 ? b.y1 : b.y0 - 1);
+      if (n && n !== r && n !== out[out.length - 1] && !out.includes(n)) out.push(n);
+    }
+    return out;
+  };
+  const whole = r => r.x0 >= -M && r.y0 >= -M && r.x1 <= W - M && r.y1 <= H - M;
+  const low = r => Math.min(r.x1 - r.x0, r.y1 - r.y0), area = r => (r.parts || [r]).reduce((s, b) => s + (b.x1 - b.x0) * (b.y1 - b.y0), 0);
+
+  // Some rooms join the one beside them, which gives them a corner.
+  const gone = new Set();
+  for (const r of rooms) if (r.state !== 'card' && !gone.has(r) && !r.parts && low(r) > 2 && rnd() < .14) for (const way of ways) {
+    const beside = across(r, way), n = beside[0], tall = way === 'left' || way === 'right';
+    if (beside.length !== 1 || !whole(r) || !whole(n) || n.state === 'card' || n.parts || gone.has(n) || low(n) < 3 || area(r) + area(n) > 48) continue;
+    const [a0, a1, b0, b1] = tall ? [r.y0, r.y1, n.y0, n.y1] : [r.x0, r.x1, n.x0, n.x1];
+    if (!(a0 === b0 && b1 - a1 > 2) && !(a1 === b1 && a0 - b0 > 2)) continue;
+    const k = all.indexOf(n) + 1;
+    for (let y = Math.max(-M, r.y0); y < Math.min(H - M, r.y1); y++) for (let x = Math.max(-M, r.x0); x < Math.min(W - M, r.x1); x++) map[(y + M) * W + x + M] = k;
+    n.parts = [{ ...n }, { ...r }]; gone.add(r);
+    n.x0 = Math.min(n.x0, r.x0); n.x1 = Math.max(n.x1, r.x1); n.y0 = Math.min(n.y0, r.y0); n.y1 = Math.max(n.y1, r.y1);
+    break;
+  }
+
+  const out = rooms.filter(r => !gone.has(r));
+  for (const r of out) {
+    const near = {}; for (const w of ways) near[w] = across(r, w);
+    // A door: never right in front of another one if there is a choice.
+    if (r.state !== 'card' && rnd() > .04) {
+      const free = ways.filter(w => !near[w].some(n => n.open === back[w])), alone = free.filter(w => !near[w].some(n => n.open === w));
+      r.open = pick(alone.length && rnd() < .6 ? alone : free.length ? free : ways);
+    }
+    r.done = 0; r.who = []; r.level = null;
+    if (r.state !== 'card') {
+      // Who is where, and how far they are. Neighbours are rarely in the same state.
+      const size = area(r), alike = s => ways.reduce((c, w) => c + near[w].filter(n => n.state === s).length, 0), n = rnd(), narrow = low(r) < 3;   // too narrow for anybody
+      r.state = !r.open ? (narrow ? 'landed' : 'private') : n < (narrow ? .4 : .13) && !alike('planned') && size > 5 && size < 24 ? 'planned' : n < .48 - .14 * alike('landed') || narrow ? 'landed' : n > .95 ? 'private' : 'working';
+      const flat = r.open === 'left' || r.open === 'right', a = flat ? r.x0 : r.y0, b = flat ? r.x1 : r.y1, first = r.open === 'up' || r.open === 'left';
+      r.done = r.state === 'landed' ? 1 : r.state === 'working' ? pick([0, .25, .38, .5, .6].filter(d => (1 - d) * (b - a) >= 1.7)) : 0;
+      if (r.done && r.done < 1) r.level = first ? b - r.done * (b - a) : a + r.done * (b - a);
+      if (r.state === 'working' || r.state === 'private') {
+        let spots = [];
+        for (const p of r.parts || [r]) for (let y = p.y0 + 1; y < p.y1; y++) for (let x = p.x0 + 1; x < p.x1; x++) { const v = flat ? x : y; if (r.level === null || (first ? v < r.level - .5 : v > r.level + .5)) spots.push([x, y]); }
+        for (let k = 1 + (rnd() * Math.min(5, size / 9) | 0); k-- && spots.length;) {
+          const p = pick(spots); r.who.push([p[0], p[1], rnd() < .16 ? 'person' : 'agent']);
+          spots = spots.filter(q => Math.hypot(q[0] - p[0], q[1] - p[1]) >= 2);
+        }
+      }
+    }
+    r.front = !r.open || r.state === 'private' ? null : { up: r.y0, down: r.y1 - 1, left: r.x0, right: r.x1 - 1 }[r.open];
+    Object.defineProperty(r, 'cells', { configurable: true, get() { const c = []; for (const p of r.parts || [r]) for (let y = p.y0; y < p.y1; y++) for (let x = p.x0; x < p.x1; x++) c.push([x, y]); return c; } });
+  }
+  return { score, road: ROAD, rooms: out, key: (x, y) => x * 4096 + y, grid: { get: k => at(Math.round(k / 4096), k - Math.round(k / 4096) * 4096) } };
+}
+
+// The name drawn from walls: U is an open room, r two walls, d a room against one tall wall.
+// It has two states: at rest, and with an agent at work in the U.
+// A third value on a point keeps that corner square: a stem stays straight.
+const REST = { level: 82, agent: -40 }, WORK = { level: 45, agent: 24 };
+function name(state = REST) {
+  const t = 18, c = SIGN * 60, U = cut([[9, 0], [9, 91], [75, 91], [75, 0]], c), id = 'n' + clips++;
+  return `<svg viewBox="0 0 222 100" role="img" aria-label="Urd" style="display:block;width:100%;overflow:visible">` +
+    `<clipPath id="${id}"><path d="${trace(U, true)}"/></clipPath><g clip-path="url(#${id})"><rect class="level" width="84" height="100" fill="${C.done}" style="transform:translateY(${state.level}px)"/></g>` +
+    wall(U, t) + wall([[107, 100], [107, 41], [140, 41]], t) + wall(cut([[213, 0], [213, 91, 1], [159, 91], [159, 41], [213, 41]], c), t) +
+    `<g class="worker" style="transform:translateY(${state.agent}px);opacity:${state === WORK ? 1 : 0}"><g class="turn" style="transform-origin:42px 0">${diamond(42, 0, 13)}</g></g></svg>`;
+}
+
+// From rest to work: an agent comes in, and turns while the work lifts it. Back to rest: the room fills up, the agent leaves, the work goes to main.
+function play(el, working) {
+  const y = (v, more = {}) => ({ transform: `translateY(${v}px)`, ...more }), ease = 'cubic-bezier(.5,0,.2,1)';
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, time = { duration: still ? 1 : working ? 2200 : 1700, fill: 'forwards' };
+  const level = el.querySelector('.level'), worker = el.querySelector('.worker'), turn = el.querySelector('.turn');
+  const spin = (from, to, degrees) => turn.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(0deg)', offset: from, easing: ease }, { transform: `rotate(${degrees}deg)`, offset: to }, { transform: `rotate(${degrees}deg)` }], time);
+  for (const a of [...level.getAnimations(), ...worker.getAnimations(), ...turn.getAnimations()]) a.cancel();
+  if (working) {
+    worker.animate([y(REST.agent, { opacity: 0, easing: ease }), y(64, { opacity: 1, offset: .35 }), y(64, { opacity: 1, offset: .4, easing: ease }), y(WORK.agent, { opacity: 1 })], time);
+    level.animate([y(REST.level, { opacity: 1 }), y(REST.level, { offset: .4, easing: ease }), y(WORK.level, { opacity: 1 })], time);
+    spin(.4, 1, 360);
+  } else {
+    worker.animate([y(WORK.agent, { opacity: 1, easing: ease }), y(REST.agent, { opacity: 0, offset: .5 }), y(REST.agent, { opacity: 0 })], time);
+    level.animate([y(WORK.level, { opacity: 1, easing: ease }), y(0, { opacity: 1, offset: .55 }), y(0, { opacity: 1, offset: .7 }), y(0, { opacity: 0 })], time);
+    spin(0, .5, 180);
+  }
+}
+
+{
+  const U = 40, box = document.getElementById('town'), seed = Math.random();
+  const draw = () => {
+    const small = innerWidth <= 832, h = 320, w = (Math.ceil(innerWidth / U) + 1) * U, card = small ? { x: 0, y: 3, w: Math.floor(innerWidth / 20) - 1, h: 10 } : { x: 4, y: 3, w: 28, h: 10 };
+    if (small) { const d = box.querySelector('div'); d.style.height = '200px'; d.style.width = card.w * 20 + 'px'; } else box.querySelector('div').removeAttribute('style');
+    box.querySelector('svg')?.remove();
+    box.insertAdjacentHTML('afterbegin', svg(w, h, building({ u: U, cell: 20, joined: true, made: town({ seed, cols: w / 20, rows: h / 20, card, tries: 4 }) })).replace('<svg', `<svg width="${w}" height="${h}" aria-hidden="true"`));
+  };
+  draw(); let was = innerWidth; addEventListener('resize', () => { if (innerWidth !== was) { was = innerWidth; draw(); } });
+  // The plan: rooms on both sides of one road, every road as wide as the others.
+  const T = 9, CUT = 26, L = 28, R = 294, WIDE = 238, HALL = 280;
+  const plan = [
+    { id: 'history', kind: 'built', x: L, y: 28, h: 150, text: ['Your history,', 'in and out'], label: 'Keep your history, and your way out: built' },
+    { id: 'workspaces', kind: 'built', x: R, y: 28, h: 210, text: ['A workspace', 'in an instant'], label: 'A workspace in an instant: built' },
+    { id: 'together', kind: 'working', x: L, y: 206, h: 230, text: ['Many agents,', 'one main'], label: 'Many agents, one main: being built' },
+    { id: 'trust', kind: 'planned', x: R, y: 266, h: 230, text: ['Trust what', 'was merged'], label: 'Trust what was merged: next' },
+    { id: 'review', kind: 'planned', x: L, y: 464, h: 130, text: ['Review made', 'for agents'], label: 'Review made for agents: next' },
+    { id: 'grow', kind: 'planned', x: R, y: 524, h: 228, text: ['Grow without', 'changing tools'], label: 'Grow without changing tools: later' },
+    { id: 'everywhere', kind: 'planned', x: L, y: 622, h: 130, text: ['Every system,', 'every size'], label: 'Every system, every size: later' },
+  ];
+  const agent = (x, y, more = '') => `<path class="agent ${more}" d="M${x} ${y - 9}l9 9l-9 9l-9 -9z"/>`;
+  const draw1 = r => {
+    const left = r.x === L, q = T / 2, open = left ? r.x + WIDE : r.x, back = left ? r.x + q : r.x + WIDE - q, s = left ? 1 : -1, top = r.y + q, end = r.y + r.h - q;
+    const shape = `M${open} ${top}H${back + s * CUT}L${back} ${top + CUT}V${end - CUT}L${back + s * CUT} ${end}H${open}`, half = r.y + r.h / 2, rows = r.h > 180 ? [r.y + r.h * .36, r.y + r.h * .64] : [half];
+    const gaps = r.kind !== 'planned' ? '' : [.4, .62, .84].flatMap(k => [top, end].map(y => [back + s * WIDE * k - 6, y, back + s * WIDE * k + 6, y])).concat(rows.map(y => [back, y - 6, back, y + 6])).map(([a, b, c, d]) => `<path class="gap" d="M${a} ${b}L${c} ${d}"/>`).join('');
+    const words = r.text.map((t, i) => `<text x="${r.x + 24 + (left ? 6 : 0)}" y="${r.y + 48 + i * 29}">${t}</text>`).join('');
+    const inside = r.kind === 'built' ? `<clipPath id="in-${r.id}"><path d="${shape}z"/></clipPath><g clip-path="url(#in-${r.id})"><g class="full"><rect x="${r.x}" y="${r.y}" width="${WIDE}" height="${r.h}"/><g aria-hidden="true">${words}</g></g></g>` : '';
+    const walkers = r.kind === 'built' ? [.3, .62].map((k, i) => { const y = r.y + r.h - 32 - i * 8, x = back + s * WIDE * k; return `<path class="agent walker" d="M0 -9l9 9l-9 9l-9 -9z" style="--wait:${.4 + i * .5 + (left ? 0 : .25)}s;offset-path:path('M${x} ${y}L${HALL} ${y}L${HALL} ${470 - i * 90 - (left ? 45 : 0)}')"/>`; }).join('') : '';
+    const team = r.kind === 'working' ? agent(74, 338, 'turning') + agent(150, 318) + agent(106, 396) + agent(190, 376, 'turning second') : '';
+    return [`<a href="#${r.id}" class="${r.kind} ${left ? 'left' : 'right'}" aria-label="${r.label}"><path class="inside" d="${shape}z"/>${words}${inside}<path class="wall" d="${shape}"/>${gaps}${team}</a>`, walkers];
+  };
+  const drawn = plan.map(draw1), figure = document.getElementById('plan'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  figure.innerHTML = `<svg viewBox="0 0 560 780">${drawn.map(d => d[0]).join('')}<g aria-hidden="true">${drawn.map(d => d[1]).join('')}<g class="you"><circle r="9"/></g></g></svg>`;
+  new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { figure.classList.add('seen'); o.disconnect(); } }, { threshold: .35 }).observe(figure);
+  // You: a ring that walks along main to the room you are reading.
+  const you = figure.querySelector('.you'), spot = r => [r.x === L ? r.x + WIDE - 26 : r.x + 26, r.y + r.h - 30], stages = [...document.querySelectorAll('.stage')], put = ([x, y]) => `translate(${x}px, ${y}px)`;
+  let at = [HALL, 14], here = null, chosen = null, waiting = false; you.style.transform = put(at);
+  const go = to => {
+    const now = new DOMMatrix(getComputedStyle(you).transform), from = [now.e, now.f], way = [from, [HALL, from[1]], [HALL, to[1]], to], far = way.slice(1).map((p, i) => Math.hypot(p[0] - way[i][0], p[1] - way[i][1])), all = far.reduce((a, b) => a + b) || 1; let sum = 0;
+    you.getAnimations().forEach(a => a.cancel()); you.style.transform = put(to); if (!still) you.animate(way.map((p, i) => ({ transform: put(p), offset: Math.min(1, i ? (sum += far[i - 1]) / all : 0) })), { duration: Math.min(900, 250 + all * 1.6), easing: 'cubic-bezier(.4, 0, .2, 1)' });
+  };
+  const read = () => {
+    waiting = false; let id = null; for (const s of stages) if (s.getBoundingClientRect().top < innerHeight * .4) id = s.id;
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) id = stages.at(-1).id; id = chosen ?? id;
+    if (id !== here) { here = id; const r = plan.find(r => r.id === id); go(r ? spot(r) : [HALL, 14]); }
+  };
+  addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(read); } }, { passive: true }); addEventListener('resize', read);
+  figure.addEventListener('click', e => { const a = e.target.closest('a'); if (a) { chosen = a.getAttribute('href').slice(1); read(); } });
+  for (const k of ['wheel', 'touchmove', 'keydown']) addEventListener(k, e => { if (e.key !== 'Enter') chosen = null; }, { passive: true });
+  read();
+  // The same small rooms as everywhere else.
+  const states = { landed: { state: 'landed' }, working: { done: .42, dots: [[.5, .73]] }, planned: { state: 'planned' } };
+  document.querySelectorAll('[data-sign]').forEach(e => { e.outerHTML = svg(120, 120, room({ x: 12, y: 12, w: 96, h: 96, open: 'down', sign: 1.6, ...states[e.dataset.sign] })).replace('<svg', '<svg aria-hidden="true"'); });
+  const n = document.getElementById('name'); n.innerHTML = name(REST); setTimeout(() => play(n, true), 500);
+}
+</script>
+</body>
+</html>
